@@ -1,0 +1,595 @@
+<p id="output"></p>
+<input id="input" value="3^(4*3)+(546*34(45/(3^7)))" size="150"></input>
+<p id="output2"></p>
+
+<script>
+///////////////////////////////////////////////////////////////////////////////////////
+//                                                                                   //
+//                                                                                   //
+//   Calculator                                                                      //
+//   Ver 1.13                                                                        //
+//   OakTheDave on GitHub                                                            //
+//   22/Feb/2026                                                                     //
+//                                                                                   //
+//                                                                                   //
+///////////////////////////////////////////////////////////////////////////////////////
+
+//actualFormulaTemp4 - Check changes of formulaSolver
+//test: 3^(2+1)+(546*34(45/(43*2)))   <=> 9740.72093023
+//test: 3^(4*3)+(546*34(45/(3^7)))   <=> 531822.975309
+
+function solveFormula(formula)
+    {
+    var actualFormula = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    var actualFormulaTemp = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    var actualFormulaTemp2 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    var actualFormulaTemp3 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    var actualFormulaTemp4 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    var valuesRaw = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    var valuesRaw2 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    var operatorsRaw = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    var formulaSolver = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+
+    //Update actualFormula
+    for (let i=0; i<actualFormula.length; i++)
+        {
+        actualFormula[i]=formula[i];
+        }
+
+    //Print actual formula
+    for (let i=0; i<actualFormula.length; i++)
+        {
+        if (actualFormula[i] == "0" | actualFormula[i] == "1" | actualFormula[i] == "2" | actualFormula[i] == "3" | actualFormula[i] == "4" | actualFormula[i] == "5" | actualFormula[i] == "6" | actualFormula[i] == "7" | actualFormula[i] == "8" | actualFormula[i] == "9" | actualFormula[i] == "(" | actualFormula[i] == ")" | actualFormula[i] == "+" | actualFormula[i] == "-" | actualFormula[i] == "*" | actualFormula[i] == "/" | actualFormula[i] == "^")
+            {
+            document.getElementById("output2").innerHTML += actualFormula[i];
+            }
+        }
+    document.getElementById("output2").innerHTML += "<br>";
+
+    //Change each index signal +-*/() for a #
+    for (let i=0; i<actualFormula.length; i++)
+        {
+        actualFormulaTemp[i]=actualFormula[i];
+        if (actualFormula[i]=="(" | actualFormula[i]==")" | actualFormula[i]=="+" | actualFormula[i]=="-" | actualFormula[i]=="*" | actualFormula[i]=="/" | actualFormula[i]=="^")
+            {
+            actualFormulaTemp[i]="#";
+            }
+        }
+
+    //Get operators by order
+    var temp1 = 0;
+    for (let i=0; i<actualFormula.length; i++)
+        {
+        if (formula[i]=="(" | formula[i]==")" | formula[i]=="+" | formula[i]=="-" | formula[i]=="*" | formula[i]=="/" | formula[i]=="^")
+            {
+            operatorsRaw[temp1]=formula[i];
+            temp1++;
+            }
+        }
+    operatorsRaw=operatorsRaw.join("");
+    document.getElementById("output2").innerHTML += "operatorsRaw: "+operatorsRaw+"<br>";
+
+    //Get values by order
+    var temp1 = 0;
+    for (let i=0; i<actualFormulaTemp.length; i++)
+        {
+        valuesRaw2[i]=actualFormulaTemp[i];
+        }
+    valuesRaw2=valuesRaw2.join("");
+    valuesRaw2=valuesRaw2.split("#");
+    //Clean valuesRaw empty indexes ("")
+    var temp1=0;
+    for (let i=0; i<valuesRaw2.length; i++)
+        {
+        if (valuesRaw2[i]!="")
+            {
+            valuesRaw[temp1]=valuesRaw2[i];
+            temp1++;
+            }
+        }
+    document.getElementById("output2").innerHTML += "valuesRaw: ";
+    for (let i=0; i<valuesRaw.length; i++)
+        {
+        if (valuesRaw[i]>=0 | valuesRaw[i]<0)
+            {
+            document.getElementById("output2").innerHTML += valuesRaw[i]+" ";
+            }
+        }
+    document.getElementById("output2").innerHTML += "<br>";
+
+    //Get actualFormula updated
+    var temp1=0;
+    var temp2=0;
+    var temp3=0;
+    var activeNumber=0;
+    for (let i=0; i<formula.length; i++)
+        {
+        if (formula[i]=="0" | formula[i]=="1" | formula[i]=="2" | formula[i]=="3" | formula[i]=="4" | formula[i]=="5" | formula[i]=="6" | formula[i]=="7" | formula[i]=="8" | formula[i]=="9")
+            {
+            if (activeNumber==0)
+                {
+                actualFormulaTemp2[temp1]=valuesRaw[temp2];
+                temp1++;
+                temp2++;
+                activeNumber=1;
+                }
+            }
+        if (formula[i]=="(" | formula[i]==")" | formula[i]=="+" | formula[i]=="-" | formula[i]=="*" | formula[i]=="/" | formula[i]=="^")
+            {
+            actualFormulaTemp2[temp1]=operatorsRaw[temp3];
+            temp1++;
+            temp3++;
+            activeNumber=0;
+            }
+        }
+    document.getElementById("output2").innerHTML += "actualFormulaTemp2: "+actualFormulaTemp2.join("")+"<br>";
+
+    //Define signals (+ or -) of values
+
+    //Define negative signals
+    var temp1=0;
+    var temp2=0;
+    for (let i=0; i<actualFormulaTemp2.length; i++)
+        {
+        actualFormulaTemp3[temp1]=actualFormulaTemp2[i];
+        if (actualFormulaTemp2[i]=="-" & (actualFormulaTemp2[i+1]>=0 | actualFormulaTemp2[i+1]<0))
+            {
+            actualFormulaTemp3[temp1]=-(actualFormulaTemp2[i+1]);
+            i++;
+            }
+        temp1++;
+        }
+    actualFormulaTemp2=actualFormulaTemp3;
+    var actualFormulaTemp3 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    //document.getElementById("output2").innerHTML += "actualFormulaTemp2 (array): "+actualFormulaTemp2+"<br>";
+
+    //Define positive signals
+    var temp1=0;
+    var temp2=0;
+    for (let i=0; i<actualFormulaTemp2.length; i++)
+        {
+        actualFormulaTemp3[temp1]=actualFormulaTemp2[i];
+        if (actualFormulaTemp2[i]=="+" & (actualFormulaTemp2[i+1]>=0 | actualFormulaTemp2[i+1]<0))
+            {
+            actualFormulaTemp3[temp1]=+(actualFormulaTemp2[i+1]);
+            i++;
+            }
+        temp1++;
+        }
+    actualFormulaTemp2=actualFormulaTemp3;
+    var actualFormulaTemp3 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    document.getElementById("output2").innerHTML += "actualFormulaTemp2 (array): "+actualFormulaTemp2+"<br>";
+
+    //Calculations
+
+    formulaSolver = actualFormulaTemp2;
+    document.getElementById("output2").innerHTML += "<br>Formula start: "+formulaSolver+"<br>";
+    actualFormulaTemp4 = formulaSolver;
+
+
+
+
+    //Calculations Master Loop
+    for (let master=0; master<20; master++) //number of max parentisis index removed
+    {
+
+
+
+    //Calculations - double operators processor
+    //
+    // ** = *
+    // +* = +
+    // -* = -
+    // /* = /
+    // ^* = ^
+    // +-
+    // -+
+    // --
+    // *^ 
+    // */ /  ????
+    // ++
+    // *( = (( - to check
+    // +(
+    // -(
+    // /(
+    for (let ii=0; ii<20; ii++) //repeat double operators processor of calculations 20 times
+    {
+    var temp1=0;
+    var newTry=0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        actualFormulaTemp3[temp1]=formulaSolver[i];
+        if (newTry==0 & (formulaSolver[0]=="*") & (i==0))
+            {
+            actualFormulaTemp3[temp1]=formulaSolver[i+1];
+            i++;
+            newTry=1;
+            }
+        if (newTry==0 & (formulaSolver[i]=="*") & (formulaSolver[i+1]==""))
+            {
+            actualFormulaTemp3[temp1]="";
+            //i++;
+            newTry=1;
+            }
+        if (newTry==0 & (formulaSolver[i]=="*") & (formulaSolver[i+1]=="*") & (formulaSolver[i+2]!="("))
+            {
+            actualFormulaTemp3[temp1]="*";
+            i++;
+            newTry=1;
+            }
+        if (newTry==0 & (formulaSolver[i]=="+") & (formulaSolver[i+1]=="*") & (formulaSolver[i+2]!="("))
+            {
+            actualFormulaTemp3[temp1]="+";
+            i++;
+            newTry=1;
+            }
+        if (newTry==0 & (formulaSolver[i]=="*") & (formulaSolver[i+1]=="+") & (formulaSolver[i+2]!="("))
+            {
+            actualFormulaTemp3[temp1]="+";  //????
+            i++;
+            newTry=1;
+            }
+        if (newTry==0 & (formulaSolver[i]=="-") & (formulaSolver[i+1]=="*") & (formulaSolver[i+2]!="("))
+            {
+            actualFormulaTemp3[temp1]="-";
+            i++;
+            newTry=1;
+            }
+        if (newTry==0 & (formulaSolver[i]=="*") & (formulaSolver[i+1]=="-") & (formulaSolver[i+2]!="("))
+            {
+            actualFormulaTemp3[temp1]="-";    //?????
+            i++;
+            newTry=1;
+            }
+        if (newTry==0 & (formulaSolver[i]=="/") & (formulaSolver[i+1]=="*") & (formulaSolver[i+2]!="("))
+            {
+            actualFormulaTemp3[temp1]="/";
+            i++;
+            newTry=1;
+            }
+        if (newTry==0 & (formulaSolver[i]=="*") & (formulaSolver[i+1]=="/") & (formulaSolver[i+2]!="("))
+            {
+            actualFormulaTemp3[temp1]="/";  // ?????????????
+            i++;
+            newTry=1;
+            }
+        if (newTry==0 & (formulaSolver[i]=="^") & (formulaSolver[i+1]=="*") & (formulaSolver[i+2]!="("))
+            {
+            actualFormulaTemp3[temp1]="^";
+            i++;
+            newTry=1;
+            }
+        if (newTry==0 & (formulaSolver[i]=="*") & (formulaSolver[i+1]=="^") & (formulaSolver[i+2]!="("))
+            {
+            actualFormulaTemp3[temp1]="^";
+            i++;
+            newTry=1;
+            }
+        temp1++;
+        }
+    var formulaSolver=actualFormulaTemp3;
+    var actualFormulaTemp3 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    //document.getElementById("output2").innerHTML += "Debug info: "+formulaSolver+"<br>";
+    }
+    var checkDifferences = 0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        if (actualFormulaTemp4[i] != formulaSolver[i])
+            {
+            checkDifferences=1;
+            }
+        }
+    if (checkDifferences==1)
+        {
+        document.getElementById("output2").innerHTML += "Double operator corrector: "+formulaSolver+"<br>";
+        }
+    actualFormulaTemp4 = formulaSolver;
+
+    //Define negative signals AGAIN
+    var temp1=0;
+    var temp2=0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        actualFormulaTemp3[temp1]=formulaSolver[i];
+        if (formulaSolver[i]=="-" & (formulaSolver[i+1]>=0 | formulaSolver[i+1]<0))
+            {
+            actualFormulaTemp3[temp1]=-(formulaSolver[i+1]);
+            i++;
+            }
+        temp1++;
+        }
+    formulaSolver=actualFormulaTemp3;
+    var actualFormulaTemp3 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    //document.getElementById("output2").innerHTML += "formulaSolver (array): "+formulaSolver+"<br>";
+
+    //Define positive signals AGAIN
+    var temp1=0;
+    var temp2=0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        actualFormulaTemp3[temp1]=formulaSolver[i];
+        if (formulaSolver[i]=="+" & (formulaSolver[i+1]>=0 | formulaSolver[i+1]<0))
+            {
+            actualFormulaTemp3[temp1]=+(formulaSolver[i+1]);
+            i++;
+            }
+        temp1++;
+        }
+    formulaSolver=actualFormulaTemp3;
+    var actualFormulaTemp3 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    var checkDifferences = 0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        if (actualFormulaTemp4[i] != formulaSolver[i])
+            {
+            checkDifferences=1;
+            }
+        }
+    if (checkDifferences==1)
+        {
+        document.getElementById("output2").innerHTML += "Define positive and negative signals: "+formulaSolver+"<br>";
+        }
+    actualFormulaTemp4 = formulaSolver;
+    //document.getElementById("output2").innerHTML += "formulaSolver (array): "+formulaSolver+"<br>";
+
+
+    //Calculations - Power of
+    //test: 2^2^4^2^3^2 = 79 228 162 514 264 337 593 543 950 336
+    //
+    for (let ii=0; ii<20; ii++) //repeat to the power of calculations 20 times
+    {
+    var temp1=0;
+    var newTry=0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        actualFormulaTemp3[temp1]=formulaSolver[i];
+        if (newTry==0 & ((formulaSolver[i]>=0 | formulaSolver[i]<0) & formulaSolver[i]!="") & (formulaSolver[i+1]=="^") & ((formulaSolver[i+2]>=0 | formulaSolver[i+2]<0) & formulaSolver[i+2]!="") & (formulaSolver[i+3]!="(") & (formulaSolver[i-1]!=")"))
+            {
+            actualFormulaTemp3[temp1]=Math.pow(formulaSolver[i],formulaSolver[i+2]);
+            i++;
+            i++;
+            newTry=1;
+            }
+        temp1++;
+        }
+    var formulaSolver=actualFormulaTemp3;
+    var actualFormulaTemp3 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    //document.getElementById("output2").innerHTML += "Debug info: "+formulaSolver+"<br>";
+    }
+    var checkDifferences = 0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        if (actualFormulaTemp4[i] != formulaSolver[i])
+            {
+            checkDifferences=1;
+            }
+        }
+    if (checkDifferences==1)
+        {
+        document.getElementById("output2").innerHTML += "Power of operations: "+formulaSolver+"<br>";
+        }
+    actualFormulaTemp4 = formulaSolver;
+    //document.getElementById("output2").innerHTML += "Power of: "+formulaSolver+"<br>";
+
+
+
+    //Calculations - Division
+    //test: 2/3/7/3 =  0,03174603174603174603174603174603
+    //test: 2/3/7/3/5 = 0,00634920634920634920634920634921
+    //test: 23/21/15/3/14/65/32/65/9/30 = 4,762418274831787e-11
+    //test: 16/2/0.5 = 16
+    //test: 16/2/(0.5) = 16
+    //
+    for (let ii=0; ii<20; ii++) //repeat division calculations 20 times
+    {
+    var temp1=0;
+    var newTry=0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        actualFormulaTemp3[temp1]=formulaSolver[i];
+        if (newTry==0 & ((formulaSolver[i]>=0 | formulaSolver[i]<0) & formulaSolver[i]!="") & (formulaSolver[i+1]=="/") & ((formulaSolver[i+2]>=0 | formulaSolver[i+2]<0) & formulaSolver[i+2]!="") & (formulaSolver[i+3]!="(") & (formulaSolver[i+3]!="^") & (formulaSolver[i-1]!=")") & (formulaSolver[i-1]!="^"))
+            {
+            actualFormulaTemp3[temp1]=formulaSolver[i]/formulaSolver[i+2];
+            i++;
+            i++;
+            newTry=1;
+            }
+        temp1++;
+        }
+    var formulaSolver=actualFormulaTemp3;
+    var actualFormulaTemp3 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    //document.getElementById("output2").innerHTML += "Debug info: "+formulaSolver+"<br>";
+    }
+    var checkDifferences = 0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        if (actualFormulaTemp4[i] != formulaSolver[i])
+            {
+            checkDifferences=1;
+            }
+        }
+    if (checkDifferences==1)
+        {
+        document.getElementById("output2").innerHTML += "Division operations: "+formulaSolver+"<br>";
+        }
+    actualFormulaTemp4 = formulaSolver;
+    //document.getElementById("output2").innerHTML += "Division: "+formulaSolver+"<br>";
+
+
+
+    //Calculations - Multiplication
+    //test: 2*4*2*1*9*6*3*2*4*54*0.5 = 559 872
+    //
+    for (let ii=0; ii<20; ii++) //repeat multiplication calculations 20 times
+    {
+    var temp1=0;
+    var newTry=0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        actualFormulaTemp3[temp1]=formulaSolver[i];
+        if (newTry==0 & ((formulaSolver[i]>=0 | formulaSolver[i]<0) & formulaSolver[i]!="") & (formulaSolver[i+1]=="*") & ((formulaSolver[i+2]>=0 | formulaSolver[i+2]<0) & formulaSolver[i+2]!="") & (formulaSolver[i+3]!="(") & (formulaSolver[i+3]!="^") & (formulaSolver[i+3]!="/") & (formulaSolver[i-1]!=")") & (formulaSolver[i-1]!="^" & (formulaSolver[i-1]!="/")))
+            {
+            actualFormulaTemp3[temp1]=formulaSolver[i]*formulaSolver[i+2];
+            i++;
+            i++;
+            newTry=1;
+            }
+        temp1++;
+        }
+    var formulaSolver=actualFormulaTemp3;
+    var actualFormulaTemp3 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    //document.getElementById("output2").innerHTML += "Debug info: "+formulaSolver+"<br>";
+    }
+    var checkDifferences = 0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        if (actualFormulaTemp4[i] != formulaSolver[i])
+            {
+            checkDifferences=1;
+            }
+        }
+    if (checkDifferences==1)
+        {
+        document.getElementById("output2").innerHTML += "Multiplication operations: "+formulaSolver+"<br>";
+        }
+    actualFormulaTemp4 = formulaSolver;
+    //document.getElementById("output2").innerHTML += "Multiplication: "+formulaSolver+"<br>";
+
+
+
+    //Calculations - Subtraction and Sum
+    //test: -45-2-34-54-33-56-87-3-23-54-65 = -456
+    //test: 34+465+34+23+124+54+76+45+32+36+443+23 = 1 389
+    //test: -345-324-546+254-6567+45-76+34+54+76+77-43-65-23+43-23+2 = -7 427
+    //test: 324+54+65-435-43+65-346-7687-65-43+54-65+76-434 = -8 480
+    //test: -43*54-65*54-32/43+54545^2-43-65+43+3^2 = 2 975 151 136,2558139534883720930233
+    //
+    for (let ii=0; ii<20; ii++) //repeat subtraction calculations 20 times
+    {
+    var temp1=0;
+    var newTry=0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        actualFormulaTemp3[temp1]=formulaSolver[i];
+        if (newTry==0 & ((formulaSolver[i]>=0 | formulaSolver[i]<0) & formulaSolver[i]!="") & ((formulaSolver[i+1]>=0 | formulaSolver[i+1]<0) & formulaSolver[i+1]!="") & (formulaSolver[i+2]!="(") & (formulaSolver[i+2]!="^") & (formulaSolver[i+2]!="/") & (formulaSolver[i+2]!="*") & (formulaSolver[i-1]!=")") & (formulaSolver[i-1]!="^") & (formulaSolver[i-1]!="/") & (formulaSolver[i-1]!="*"))
+            {
+            actualFormulaTemp3[temp1]=parseFloat(formulaSolver[i])+parseFloat(formulaSolver[i+1]); //(variable + variable).toString();
+            i++;
+            newTry=1;
+            }
+        temp1++;
+        }
+    var formulaSolver=actualFormulaTemp3;
+    var actualFormulaTemp3 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    //document.getElementById("output2").innerHTML += "Debug info: "+formulaSolver+"<br>";
+    }
+    var checkDifferences = 0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        if (actualFormulaTemp4[i] != formulaSolver[i])
+            {
+            checkDifferences=1;
+            }
+        }
+    if (checkDifferences==1)
+        {
+        document.getElementById("output2").innerHTML += "Subtraction and sum operations: "+formulaSolver+"<br>";
+        }
+    actualFormulaTemp4 = formulaSolver;
+    //document.getElementById("output2").innerHTML += "Subtraction and sum: "+formulaSolver+"<br>";
+
+
+
+    //Parentisis inception by order solver
+
+    //Finding max parentisis inception
+    //test: (454345+(434543-(23434))+345)    - maxParentisis: 3 maxParentisisInception: 3 right
+    //test: (((((32))))-(23)+(34)-(((-34+54(((54)))))))    - maxParentisis: 13 maxParentisisInception: 7
+    //test: (34-54-34-32-54(435(666)))   <=> -15 644 426
+    //test: 34^(54^2)+(546*34(45))   <=> infinity and 835 380
+    //test: 3^(2+1)+(546*34(45/(43*2)))   <=> 9 713,7209302325581395348837209302
+    var maxParentisis = 0;
+    var maxParentisisInception = 0;
+    var maxParentisisInceptionTemp = 0;
+    var maxParentisisInceptionIndexPosition = -1;
+    var maxParentisisInceptionIndexPositionFinal = -1;
+    //var maxParentisisOpen=1;
+    var lastOpenParentisis=-1;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        if (formulaSolver[i]=="(")
+            {
+            maxParentisis++;
+            maxParentisisInceptionTemp++;
+            lastOpenParentisis=i;
+            }
+        if (formulaSolver[i]==")")
+            {
+            if (maxParentisisInceptionTemp > maxParentisisInception)
+                {
+                maxParentisisInception=maxParentisisInceptionTemp;
+                maxParentisisInceptionIndexPosition=lastOpenParentisis;
+                maxParentisisInceptionIndexPositionFinal=i;
+                }
+            maxParentisisInceptionTemp--;
+            }
+        }
+    //document.getElementById("output2").innerHTML += "maxParentisis: "+maxParentisis+" maxParentisisInception: "+maxParentisisInception+"<br>";
+
+
+
+    //Removing the max parentisis inception
+    var temp1=0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        actualFormulaTemp3[temp1]=formulaSolver[i];
+        if (i==maxParentisisInceptionIndexPosition)
+            {
+            actualFormulaTemp3[temp1]="*";
+            }
+        if (i==maxParentisisInceptionIndexPositionFinal)
+            {
+            actualFormulaTemp3[temp1]="*";
+            }
+        temp1++;
+        }
+    var formulaSolver=actualFormulaTemp3;
+    var actualFormulaTemp3 = ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]; //200 characters accepted
+    //document.getElementById("output2").innerHTML += "Debug info: "+formulaSolver+"<br>";
+    var checkDifferences = 0;
+    for (let i=0; i<formulaSolver.length; i++)
+        {
+        if (actualFormulaTemp4[i] != formulaSolver[i])
+            {
+            checkDifferences=1;
+            }
+        }
+    if (checkDifferences==1)
+        {
+        document.getElementById("output2").innerHTML += "Removing the max parentisis inception: "+formulaSolver+"<br>";
+        }
+    actualFormulaTemp4 = formulaSolver;
+    //document.getElementById("output2").innerHTML += "Max parentisis inception removed: "+formulaSolver+"<br>";
+
+
+    //End of Calculations Master Loop
+    }
+
+
+    actualFormula=formulaSolver.join("");
+    return actualFormula;
+    } //End of function solveFormula()
+
+//Infinite loop (1 loop per second)
+setInterval(function () {
+document.getElementById("output").innerHTML = "";
+document.getElementById("output2").innerHTML = "";
+
+//Show formula full solution
+//solveFormula(document.getElementById("input").value);
+
+//Show formula's result
+document.getElementById("output").innerHTML = "<br>Result: "+solveFormula(document.getElementById("input").value);
+
+}, 1000); //1000 milliseconds = 1 second
+</script>
